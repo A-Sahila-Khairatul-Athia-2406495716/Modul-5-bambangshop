@@ -86,4 +86,10 @@ This is the place for you to write reflections:
 
 #### Reflection Publisher-2
 
+1. Di MVC biasa, Model menghandle semuanya mulai dari business logic sampai data storage. Tetapi ini sebenarnya melanggar prinsip Single Responsibility Principle (SRP). Dengan memisahkan Repository (yang khusus menghandle akses data, seperti CRUD ke "database") dan Service (yang khusus menghandle business logic, seperti validasi atau koordinasi antar bagian), setiap layer punya tanggung jawab yang jelas dan terisolasi. Jadi misal kita ingin mengganti cara penyimpanan data, kita cukup ubah Repository-nya saja tanpa harus mengubah-ubah logic di Service atau Model (Separation of Concerns).
+
+2. Jika kita hanya menggunakan Model tanpa dipisah, Model Program, Subscriber, dan Notification akan menjadi yang melakukan semuanya, leading to high coupling and low cohesion. Model Product tidak hanya menyimpan data produk, tapi dia juga harus mengurus query ke database untuk menyimpan dirinya sendiri. Saat sebuah Product dibuat, Model Product itu juga harus langsung mengambil list Subscriber yang relevan, membuat object Notification, sekaligus trigger HTTP request ke masing-masing Subscriber. Artinya Product, Subscriber, dan Notification semuanya tightly coupled satu sama lain. Hal ini juga akan menyebabkan susah membuat testing Product secara terpisah.
+
+3. Postman membantu saya untuk test backend tanpa membuat frontend terlebih dahulu, seperti di tutorial ini. Dengan Postman, kita bisa langsung mengirim HTTP request (GET, POST, DELETE, dll) ke endpoint yang sudah dibuat, dan dapat langsung terlihat response-nya. Menurut saya keberadaan fitur Collection sangat berguna, semua request yang sering dipakai dapat disimpan dalam satu folder yang terorganisir, jadi tidak perlu ketik ulang URL dan body setiap kali ingin melakukan test. Fitur ini juga akan sangat berguna untuk Group Project.
+
 #### Reflection Publisher-3
