@@ -78,6 +78,12 @@ This is the place for you to write reflections:
 
 #### Reflection Publisher-1
 
+1. Di buku Head First Design Patterns, Subscriber didefinisikan sebagai interface agar bisa ada banyak jenis Subscriber yang berbeda-beda tapi tetap bisa diperlakukan sama oleh Publisher. Tetapi dalam case BambangShop ini, satu Model struct sudah cukup karena semua Subscriber memiliki behavior yang sama persis, yaitu menerima notifikasi via HTTP request ke URL mereka masing-masing. Tidak ada variasi jenis Subscriber yang perlu di-handle secara berbeda. Jika ke depannya ada Subscriber dengan cara notifikasi yang berbeda, baru perlu dibuatkan trait.
+
+2. DashMap diperlukan di sini, karena id dan url harus unique. Jika kita menggunakan Vec (list), untuk mencari atau menghapus elemen tertentu harus iterate isi list satu per satu yang membuatnya tidak efisien (O(n)). DashMap bekerja seperti dictionary (Python) atau HashMap (Java), di mana kita bisa langsung akses data berdasarkan key-nya secara O(1), sekaligus memastikan tidak ada duplikasi key. Jadi untuk data yang memang harus unik dan sering di-lookup, DashMap jauh lebih tepat.
+
+3. Singleton pattern (yang sudah diterapkan dengan lazy_static) memastikan SUBSCRIBERS hanya punya satu instance di seluruh program, tetapi itu tidak otomatis menyelesaikan masalah thread safety. Di Rust, compiler sangat strict mengenai concurrent access. Jika kita menggunakan Singleton dengan HashMap biasa, tetap harus manually manage lock-nya dengan Mutex atau RwLock agar aman saat diakses dari multiple threads sekaligus. DashMap sudah built-in thread-safe, jadi semua itu sudah ditangani secara internal. Jadi kesimpulannya, Singleton dan DashMap itu menyelesaikan masalah yang berbeda, DashMap tidak bisa digantikan begitu saja oleh Singleton pattern, kita tetap butuh keduanya.
+
 #### Reflection Publisher-2
 
 #### Reflection Publisher-3
